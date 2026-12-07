@@ -2,7 +2,7 @@
  * Digital Wedding Invitation System - Interactive Script
  * Author: Antigravity Pair Programmer
  * Date: 2026-05-20
- * Target: Doctor Kareem & Doctor Asmaa Wedding (August 28, 2026)
+ * Target: Ahmed & Mariam Wedding (December 10, 2026)
  */
 
 (function () {
@@ -53,17 +53,17 @@
       bride: WEDDING_CONFIG.couple?.bride || "مريم"
     },
     event: {
-      date: WEDDING_CONFIG.event?.dateTime || "2026-10-08T20:00:00+02:00",
+      date: WEDDING_CONFIG.event?.dateTime || "2026-12-10T20:00:00+02:00",
       venue: {
-        name: WEDDING_CONFIG.event?.venueName || "قدام البيت",
-        location: WEDDING_CONFIG.event?.venueLocation || "قدام البيت",
-        mapQuery: WEDDING_CONFIG.event?.mapQuery || "المسجد البحرى"
+        name: WEDDING_CONFIG.event?.venueName || "قاعة موفي مون - أول طريق شبين الكوم قويسنا",
+        location: WEDDING_CONFIG.event?.venueLocation || "قاعة موفي مون - أول طريق شبين الكوم قويسنا",
+        mapQuery: WEDDING_CONFIG.event?.mapQuery || "قاعة موفي مون أول طريق شبين الكوم قويسنا"
       },
       dressCode: "ملابس أنيقة / كاجوال شيك"
     },
     schedule: WEDDING_CONFIG.timeline || [
       { time: "20:00", activity: "استقبال الضيوف الكرام" },
-      { time: "20:15", activity: "بداية مراسم كتب الكتاب" }
+      { time: "20:15", activity: "بداية حفل الزفاف" }
     ]
   };
 
@@ -317,22 +317,22 @@
    */
   function generateICS() {
     const iCal = WEDDING_CONFIG.iCal || {};
-    const summary = iCal.summary || "حفل كتب الكتاب - أحمد ومريم 💍";
-    const location = WEDDING_CONFIG.event?.venueLabel || "قدام البيت";
-    const description = iCal.description || "نتشرف بدعوتكم لحضور حفل كتب الكتاب. حضوركم يسعدنا ويتمم هذه المناسبة!";
+    const summary = iCal.summary || "حفل زفاف أحمد ومريم 💍";
+    const location = WEDDING_CONFIG.event?.venueLabel || "قاعة موفي مون - أول طريق شبين الكوم قويسنا";
+    const description = iCal.description || "نتشرف بدعوتكم لحضور حفل زفاف أحمد ومريم. حضوركم يسعدنا ويتمم هذه المناسبة!";
 
     // Clean newlines for standard compatibility
     const icsLines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Doctor Kareem and Doctor Asmaa//Katb Al-Kitaab Invitation//AR",
+      "PRODID:-//Ahmed and Mariam//Wedding Invitation//AR",
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH",
       "BEGIN:VEVENT",
-      "UID:" + (iCal.uid || "katb-ahmed-maryam-2026-10-08"),
+      "UID:" + (iCal.uid || "wedding-ahmed-maryam-2026-12-10"),
       "DTSTAMP:" + (iCal.dtStamp || "20260925T120000Z"),
-      "DTSTART:" + (iCal.start || "20261023T150000Z"),
-      "DTEND:" + (iCal.end || "20261023T190000Z"),
+      "DTSTART:" + (iCal.start || "20261210T180000Z"),
+      "DTEND:" + (iCal.end || "20261210T220000Z"),
       "SUMMARY:" + summary,
       "DESCRIPTION:" + description,
       "LOCATION:" + location,
@@ -350,7 +350,7 @@
       const url = URL.createObjectURL(blob);
       const tempLink = document.createElement('a');
       tempLink.href = url;
-      tempLink.setAttribute('download', 'dr-kareem-asmaa-23oct-katb-al-kitaab.ics');
+      tempLink.setAttribute('download', 'ahmed-mariam-2026-12-10-wedding.ics');
       document.body.appendChild(tempLink);
       tempLink.click();
       document.body.removeChild(tempLink);
